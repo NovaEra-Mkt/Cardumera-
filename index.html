@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Google AI Studio App</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <script>
+      // Prevent libraries from trying to overwrite fetch if it's read-only
+      (function() {
+        const nativeFetch = window.fetch;
+        try {
+          Object.defineProperty(window, 'fetch', {
+            configurable: false,
+            enumerable: true,
+            get: function() { return nativeFetch; },
+            set: function() { console.warn('Something tried to overwrite fetch, but it was prevented.'); }
+          });
+        } catch (e) {
+          console.log('Fetch is already protected or could not be redefined.');
+        }
+      })();
+    </script>
+  </body>
+</html>
+

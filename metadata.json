@@ -1,0 +1,6 @@
+{
+  "name": "CARDUMERA-FISH",
+  "description": "V1.0.0 - A Swarm Intelligence Engine that uses multiple AI agents to simulate discussions and predict outcomes using the Gemini API with cascading fallback logic.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
